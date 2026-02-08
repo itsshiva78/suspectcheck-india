@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SuspectCheck India - A privacy-first tool to check suspicious messages. Extract phone numbers, UPI IDs, URLs and get risk analysis. No data leaves your device." />
+    <meta name="theme-color" content="#ffffff" />
+    <title>SuspectCheck India - Check Suspicious Messages</title>
+    <style>
+      /* Prevent FOUC for dark mode */
+      html {
+        color-scheme: light;
+      }
+      html.dark {
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      // Apply theme before React loads to prevent FOUC
+      (function() {
+        const savedTheme = localStorage.getItem('suspectcheck_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
